@@ -1,0 +1,12 @@
+# --- セキュリティ（絶対に公開しない） ---
+config.php
+
+# --- 一時ファイル・ログ（個人の環境依存） ---
+uploads/*.webm
+uploads/*.mp3
+uploads/*.wav
+*.log
+
+# --- OS固有の不要ファイル ---
+.DS_Store
+Thumbs.db
