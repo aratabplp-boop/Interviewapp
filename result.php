@@ -27,6 +27,9 @@ $transcription = json_decode($log['transcription_json'], true);
 <head>
     <meta charset="UTF-8">
     <title>おめでとう！今日の表彰状</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
@@ -50,7 +53,7 @@ $transcription = json_decode($log['transcription_json'], true);
 
             <div class="award-footer">
                 <p class="date"><?php echo date('Y年m月d日', strtotime($log['created_at'])); ?></p>
-                <p class="committee">こども表彰委員会より</p>
+                <p class="committee">こどもの気持ち応援委員会</p>
             </div>
         </div>
 

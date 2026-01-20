@@ -1,0 +1,140 @@
+/* --- 共通設定（ニュートラル・ビタミンカラー） --- */
+:root {
+    --main-color: #ffb74d; /* 元気なオレンジ（太陽の光） */
+    --accent-color: #81c784; /* 優しい黄緑（若葉） */
+    --bg-color: #f1f8e9; /* 非常に淡いグリーン（安心感） */
+    --text-color: #4e342e; /* 濃いブラウン（切り株の色） */
+    --sub-color: #4fc3f7; /* 爽やかな空色 */
+}
+
+body {
+    font-family: 'Kiwi Maru', serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+#wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    border: 4px solid #fff;
+    /* 枠線をオレンジと黄緑のダブル線に */
+    outline: 3px dashed var(--main-color);
+    outline-offset: -8px;
+}
+
+h2 {
+    text-align: center;
+    color: var(--text-color);
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+/* タイトルの下に波線を引く装飾 */
+/* h2::after {
+    content: "~~~~";
+    display: block;
+    color: var(--main-color);
+    font-size: 0.8rem;
+    margin-top: -5px;
+} */
+
+/* --- 入力・ボタン --- */
+input[type="text"], input[type="date"], textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 2px solid #eee;
+    border-radius: 15px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+/* --- ボタンコンテナ（ボタンを中央に寄せるための親） --- */
+/* --- スタイリッシュ＆中央揃えのボタン --- */
+button {
+    /* 1. 配置の魔法：ブロック要素にして左右の余白を「自動」にする */
+    display: block;
+    margin: 30px auto; /* 上下に30px、左右は自動（中央揃え） */
+    
+    /* 2. サイズ：横いっぱいに広がらないよう幅を制限 */
+    width: 240px; 
+    max-width: 85%; /* スマホ画面の端にぶつからないよう保護 */
+    
+    /* 3. 見た目：スタイリッシュな装飾 */
+    background: linear-gradient(135deg, #ffb74d 0%, #ff8a65 100%);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px; /* 綺麗なカプセル型 */
+    
+    /* 4. フォントと質感 */
+    font-family: 'Kiwi Maru', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    
+    /* 5. 立体感：薄く深い影 */
+    box-shadow: 0 6px 15px rgba(255, 138, 101, 0.3);
+    transition: all 0.3s ease;
+}
+
+/* --- アクション時の演出 --- */
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(255, 138, 101, 0.4);
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 5px rgba(255, 138, 101, 0.2);
+}
+
+button:disabled {
+    background: #e0e0e0;
+    color: #9e9e9e;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+}
+/* --- 結果画面（賞状スタイル） --- */
+.award-card {
+    background: #fff;
+    padding: 25px 15px;
+    text-align: center;
+    /* 賞状の枠を木目や自然を意識した茶色とオレンジに */
+    border: 6px double var(--main-color);
+    border-radius: 15px;
+    margin-bottom: 30px;
+    background-image: radial-gradient(#fff9c4 0.5px, transparent 0.5px); /* 薄い水玉 */
+    background-size: 10px 10px;
+}
+
+.award-header .emoji {
+    font-size: 3.5rem;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,0.1));
+}
+
+.award-name h2 {
+    background: linear-gradient(transparent 60%, #c8e6c9 60%); /* 緑のマーカー線 */
+    display: inline-block;
+    padding: 0 10px;
+}
+
+/* --- チャットログ（性別を感じさせない色） --- */
+.parent .text {
+    background: #e3f2fd; /* 淡い空色 */
+    border: 1px solid #bbdefb;
+}
+
+.child .text {
+    background: #fff9c4; /* 淡いレモン色 */
+    border: 1px solid #fff176;
+}

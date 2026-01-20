@@ -13,7 +13,7 @@ $(function(){
 
         // PHPへデータを送る
         $.ajax({
-            url: "register_child.php",
+            url: "./register_child.php",
             type: "POST",
             data: {
                 child_name: name,
@@ -106,9 +106,13 @@ $(function(){
         formData.append("voice_data", audioBlob);
         formData.append("script_hint", $("#interview_script").text());
 
+        // ★ここを追加！ HTML側から名前と年齢を取得して詰め込む
+        formData.append("child_name", $("#hidden_child_name").val()); 
+        formData.append("child_age", $("#hidden_child_age").val());
+
         // さくらサーバー（Local host）の process_voice.php へ情報を送る
         $.ajax({
-            url: "process_voice.php",
+            url: "./process_voice.php",
             type: "POST",
             data: formData,      
             processData: false,  // データを加工せずそのまま送る
@@ -119,10 +123,11 @@ $(function(){
                 window.location.href = "result.php?id=" + response;
             },
             error: function(err) {
-                console.error("送信エラー:", err);
-                alert("送信に失敗しました。もう一度試してください。");
+                
+
                 $("#section_processing").hide();
                 $("#section_interview").show();
+                alert("ごめんね、いまGeminiがおつかれみたい。もう一度「送信」を押してみて！");
             }
         });
     });

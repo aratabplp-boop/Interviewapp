@@ -16,6 +16,7 @@ if ($name && $birthday) {
         // セッションに保存して、他のページでも誰のインタビューか分かるようにする
         $_SESSION['child_id'] = $child_id;
         $_SESSION['child_name'] = $name;
+        $_SESSION['child_birthday'] = $birthday;
 
         echo $child_id; // 成功した証としてIDを返す
     } catch (PDOException $e) {
